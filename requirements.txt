@@ -50,7 +50,7 @@ pyasn1_modules==0.4.2
 pycparser==3.12
 PyJWT==2.15.1
 pyOpenSSL==26.5.1
-python-dateutil==4.0.0
+# python-dateutil==4.0.0
 python-decouple==3.8
 redis==8.2.0
 requests==2.34.2
