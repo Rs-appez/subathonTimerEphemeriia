@@ -24,3 +24,8 @@ class GoalStorage(S3Boto3Storage):
 class AnnouncementStorage(S3Boto3Storage):
     location = "announcements"
     file_overwrite = False
+
+
+class SmashOrPassStorage(S3Boto3Storage):
+    location = "smash_or_pass"
+    file_overwrite = False
