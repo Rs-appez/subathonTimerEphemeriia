@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "giveaway",
     "goal",
     "levelTrack",
+    "smashOrPass",
 ]
 
 MIDDLEWARE = [

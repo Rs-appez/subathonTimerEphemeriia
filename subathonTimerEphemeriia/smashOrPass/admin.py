@@ -1,3 +1,7 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Suggestion, User, Vote
+
+admin.site.register(Suggestion)
+admin.site.register(User)
+admin.site.register(Vote)
