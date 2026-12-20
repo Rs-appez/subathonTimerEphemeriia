@@ -12,4 +12,5 @@ urlpatterns = [
     path("chatbot/", include("chatbot.urls")),
     path("goal/", include("goal.urls")),
     path("levelTracker/", include("levelTrack.urls")),
+    path("smashOrPass/", include("smashOrPass.urls")),
 ]
