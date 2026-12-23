@@ -22,13 +22,13 @@ class VoteViewSet(viewsets.ViewSet):
         user, _ = User.objects.get_or_create(twitch_id=request.data.get("twitch_id"))
         username = request.data.get("twitch_name")
 
-        _, updated = Vote.objects.update_or_create(
+        _, created = Vote.objects.update_or_create(
             user=user,
             suggestion=suggestion,
             defaults={"smash_or_pass": request.data.get("smash_or_pass")},
         )
 
         return Response(
-            {"message": "Vote created" if not updated else "Vote updated"},
+            {"message": "Vote created" if created else "Vote updated"},
             status=status.HTTP_201_CREATED,
         )

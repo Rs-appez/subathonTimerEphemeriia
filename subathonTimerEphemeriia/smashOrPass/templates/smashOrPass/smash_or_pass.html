@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Smash or Pass</title>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap"
+              rel="stylesheet">
+        <link href="{% static 'smashOrPass/css/smash_or_pass.css' %}"
+              rel="stylesheet">
+        <script src="{% static 'general/js/htmx.min.js' %}" defer></script>
+    </head>
+    <body>
+        <main>
+            <img class="logo"
+                 src="{% static 'smashOrPass/img/logo.png' %}"
+                 alt="Smash or Pass">
+            <div id="game" hx-target="this" hx-select="#game" hx-swap="outerHTML">
+                {% if suggestion %}
+                    <div class="card">
+                        <img src="{{ suggestion.image.url }}" alt="{{ suggestion }}">
+                    </div>
+                    {% if suggestion.name %}<p class="name">{{ suggestion.name }}</p>{% endif %}
+                    {% if show_result %}
+                        <div id="result">
+                            <div class="progress">
+                                <div class="smash" style="width: {{ smash_percent }}%">
+                                    {% if smash_count %}{{ smash_percent }}%{% endif %}
+                                </div>
+                                <div class="pass" style="width: {{ pass_percent }}%">
+                                    {% if pass_count %}{{ pass_percent }}%{% endif %}
+                                </div>
+                            </div>
+                            <div class="legend">
+                                <span>Smash</span>
+                                <span>Pass</span>
+                            </div>
+                            {% if smash_count or pass_count %}
+                                <p class="verdict">
+                                    {% if smash_count > pass_count %}
+                                        <span id="verdict" class="smash">SMASH</span>
+                                    {% else %}
+                                        <span id="verdict" class="pass">PASS</span>
+                                    {% endif %}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <form method="post"
+                              action="{% url 'smash_or_pass_next' %}"
+                              hx-post="{% url 'smash_or_pass_next' %}"
+                              hx-push-url="true">
+                            {% csrf_token %}
+                            <button type="submit" class="next">Suivant →</button>
+                        </form>
+                    {% else %}
+                        <form class="choices"
+                              method="post"
+                              action="{% url 'smash_or_pass_vote' suggestion.pk %}"
+                              hx-post="{% url 'smash_or_pass_vote' suggestion.pk %}"
+                              hx-push-url="true">
+                            {% csrf_token %}
+                            <button type="submit" name="choice" value="smash" class="smash">Smash</button>
+                            <button type="submit" name="choice" value="pass" class="pass">Pass</button>
+                        </form>
+                    {% endif %}
+                {% else %}
+                    <p>Aucune suggestion pour le moment.</p>
+                {% endif %}
+            </div>
+        </main>
+    </body>
+</html>
