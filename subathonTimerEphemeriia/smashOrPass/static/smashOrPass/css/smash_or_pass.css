@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: #23252e;
+  color: #e8e8ee;
+  font-family: "Outfit", sans-serif;
+}
+main {
+  width: min(470px, 100% - 24px);
+  padding: 8px 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 184px;
+  margin-bottom: 18px;
+}
+#game {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card {
+  width: 448px;
+  max-width: 100%;
+  aspect-ratio: 448 / 424;
+  border: 2px solid #6f42c1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(111, 66, 193, 0.35);
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.name {
+  max-width: 448px;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #b9bac6;
+  overflow-wrap: anywhere;
+}
+
+/* Vote buttons */
+.choices,
+#result {
+  width: 448px;
+  max-width: 100%;
+  margin-top: 18px;
+}
+.choices {
+  display: flex;
+  gap: 12px;
+}
+.choices button {
+  flex: 1;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font:
+    600 18px "Outfit",
+    sans-serif;
+  cursor: pointer;
+}
+.choices button:hover {
+  filter: brightness(1.15);
+}
+button.pass,
+.progress .pass {
+  background: #c94f5d;
+}
+button.smash,
+.progress .smash {
+  background: #6f42c1;
+}
+
+/* Results */
+.progress {
+  display: flex;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #353844;
+  animation: reveal 0.6s ease;
+}
+.progress div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.verdict {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+}
+#verdict.pass {
+  color: #c94f5d;
+}
+#verdict.smash {
+  color: #a57be8;
+}
+.next {
+  margin-top: 20px;
+  border: 0;
+  background: none;
+  color: #8b8d99;
+  font:
+    14px "Outfit",
+    sans-serif;
+  cursor: pointer;
+}
+.next:hover {
+  color: #e8e8ee;
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
