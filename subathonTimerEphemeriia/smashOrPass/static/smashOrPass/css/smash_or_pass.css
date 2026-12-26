@@ -26,10 +26,6 @@ main {
 .start {
   justify-content: center;
 }
-.start .logo {
-  width: 300px;
-  max-width: 100%;
-}
 .tagline {
   margin-bottom: 32px;
   font-size: 18px;
@@ -51,8 +47,8 @@ main {
 }
 
 .logo {
-  width: 184px;
-  margin-bottom: 18px;
+  width: 300px;
+  max-width: 100%;
 }
 #game {
   width: 100%;
