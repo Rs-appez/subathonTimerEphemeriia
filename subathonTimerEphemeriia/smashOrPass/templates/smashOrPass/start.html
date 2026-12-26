@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Smash or Pass</title>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap"
+              rel="stylesheet" />
+        <link href="{% static 'smashOrPass/css/smash_or_pass.css' %}"
+              rel="stylesheet" />
+    </head>
+    <body>
+        <main class="start">
+            <img class="logo"
+                 src="{% static 'smashOrPass/img/logo.png' %}"
+                 alt="Smash or Pass" />
+            <p class="tagline">Smash ou Pass ? À vous de trancher.</p>
+            <a class="start-button" href="{% url 'smash_or_pass' %}">Commencer</a>
+        </main>
+    </body>
+</html>

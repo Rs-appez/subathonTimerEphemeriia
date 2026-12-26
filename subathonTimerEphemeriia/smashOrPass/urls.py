@@ -10,7 +10,8 @@ router.register(r"vote", VoteViewSet, basename="vote")
 
 urlpatterns = [
     path("api/", include(router.urls)),
-    path("", views.smash_or_pass, name="smash_or_pass"),
+    path("", views.start, name="smash_or_pass_start"),
+    path("play/", views.smash_or_pass, name="smash_or_pass"),
     path("next/", views.next_suggestion, name="smash_or_pass_next"),
     path("vote/<int:pk>/", views.vote, name="smash_or_pass_vote"),
     path("result/<int:pk>/", views.result, name="smash_or_pass_result"),

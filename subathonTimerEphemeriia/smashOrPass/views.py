@@ -9,6 +9,11 @@ from utils.permissions import is_streamer
 from .models import Suggestion, User, Vote
 
 
+@user_passes_test(is_streamer)
+def start(request):
+    return render(request, "smashOrPass/start.html")
+
+
 def get_current_suggestion():
     with transaction.atomic():
         suggestion = Suggestion.objects.filter(active=True).first()

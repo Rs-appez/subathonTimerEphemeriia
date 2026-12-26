@@ -23,6 +23,33 @@ main {
   align-items: center;
 }
 
+.start {
+  justify-content: center;
+}
+.start .logo {
+  width: 300px;
+  max-width: 100%;
+}
+.tagline {
+  margin-bottom: 32px;
+  font-size: 18px;
+  color: #b9bac6;
+  text-align: center;
+}
+.start-button {
+  padding: 14px 48px;
+  border-radius: 10px;
+  background: #6f42c1;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(111, 66, 193, 0.35);
+}
+.start-button:hover {
+  filter: brightness(1.15);
+}
+
 .logo {
   width: 184px;
   margin-bottom: 18px;
