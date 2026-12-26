@@ -12,8 +12,7 @@ class VoteViewSet(viewsets.ViewSet):
     queryset = Vote.objects.all()
     serializer_class = VoteSerializer
 
-    @action(detail=False, methods=["post"], url_path="vote")
-    def create_vote(self, request):
+    def create(self, request):
         suggestion = Suggestion.objects.filter(active=True).first()
         if not suggestion:
             return Response(
