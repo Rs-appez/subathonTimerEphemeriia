@@ -2,8 +2,6 @@ from django.db import models
 import requests
 from decouple import config
 
-# Create your models here.
-
 
 class TwitchAuth(models.Model):
     access_token = models.CharField(max_length=255)
@@ -13,6 +11,9 @@ class TwitchAuth(models.Model):
     scope = models.CharField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        permissions = [("access_twitchauth_api", "Can access the Twitch auth API")]
 
     def __str__(self):
         return self.access_token
@@ -37,7 +38,6 @@ class TwitchAuth(models.Model):
             self.scope = data["scope"]
             self.save()
         else:
-
             return False
 
         return True
@@ -52,6 +52,11 @@ class StreamlabsAuth(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        permissions = [
+            ("access_streamlabsauth_api", "Can access the Streamlabs auth API")
+        ]
+
     def __str__(self):
         return self.access_token
 
@@ -65,6 +70,11 @@ class ChatbotAuth(models.Model):
     scope = models.CharField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        permissions = [
+            ("access_chatbot_auth", "Can access ChatbotAuth"),
+        ]
 
     def __str__(self):
         return str(self.access_token)
@@ -89,7 +99,6 @@ class ChatbotAuth(models.Model):
             self.scope = data["scope"]
             self.save()
         else:
-
             return False
 
         return True

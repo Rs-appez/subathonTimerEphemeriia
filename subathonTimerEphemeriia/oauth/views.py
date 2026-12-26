@@ -1,20 +1,24 @@
-from django.shortcuts import render, redirect, HttpResponseRedirect
-from rest_framework import viewsets
-from rest_framework.permissions import IsAdminUser
-from rest_framework.decorators import action
-from rest_framework.response import Response
-
-import requests
-from decouple import config
 import uuid
 
+import requests
 from chatbot.models import Bot
+from decouple import config
+from django.shortcuts import HttpResponseRedirect, redirect, render
+from rest_framework import viewsets
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAdminUser
+from rest_framework.response import Response
 
-from .models import TwitchAuth, StreamlabsAuth, ChatbotAuth
+from .models import ChatbotAuth, StreamlabsAuth, TwitchAuth
+from .permissions import (
+    CanAccessChatbotAuth,
+    CanAccessStreamlabsAuth,
+    CanAccessTwitchAuth,
+)
 from .serializers import (
-    TwitchAuthSerializer,
-    StreamlabsAuthSerializer,
     ChatbotAuthSerializer,
+    StreamlabsAuthSerializer,
+    TwitchAuthSerializer,
 )
 
 
@@ -275,11 +279,11 @@ def authorizeChatbot(request):
 
 
 class TwitchAuthView(viewsets.ModelViewSet):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsAdminUser, CanAccessTwitchAuth]
     queryset = TwitchAuth.objects.all()
     serializer_class = TwitchAuthSerializer
 
-    @action(detail=False, methods=["get"], permission_classes=[IsAdminUser])
+    @action(detail=False, methods=["get"])
     def first(self, request, pk=None):
         ta = TwitchAuth.objects.first()
         if ta:
@@ -288,7 +292,7 @@ class TwitchAuthView(viewsets.ModelViewSet):
         else:
             return Response({"error": "No Twitch Auth"})
 
-    @action(detail=True, methods=["post"], permission_classes=[IsAdminUser])
+    @action(detail=True, methods=["post"])
     def refresh(self, request, pk=None):
         ta = self.get_object()
         refresh = ta.refresh()
@@ -297,11 +301,11 @@ class TwitchAuthView(viewsets.ModelViewSet):
 
 
 class StreamlabsAuthView(viewsets.ModelViewSet):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsAdminUser, CanAccessStreamlabsAuth]
     queryset = StreamlabsAuth.objects.all()
     serializer_class = StreamlabsAuthSerializer
 
-    @action(detail=False, methods=["get"], permission_classes=[IsAdminUser])
+    @action(detail=False, methods=["get"])
     def first(self, request, pk=None):
         sla = StreamlabsAuth.objects.first()
         if sla:
@@ -312,11 +316,11 @@ class StreamlabsAuthView(viewsets.ModelViewSet):
 
 
 class ChatbotAuthView(viewsets.ModelViewSet):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsAdminUser, CanAccessChatbotAuth]
     queryset = ChatbotAuth.objects.all()
     serializer_class = ChatbotAuthSerializer
 
-    @action(detail=True, methods=["post"], permission_classes=[IsAdminUser])
+    @action(detail=True, methods=["post"])
     def refresh(self, request, pk=None):
         ca = self.get_object()
         refresh = ca.refresh()
