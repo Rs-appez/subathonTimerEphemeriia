@@ -110,6 +110,10 @@ main {
 .choices button:hover {
   filter: brightness(1.15);
 }
+form.htmx-request button {
+  opacity: 0.5;
+  cursor: wait;
+}
 button.pass,
 .progress .pass {
   background: #c94f5d;
@@ -170,5 +174,33 @@ button.smash,
 @keyframes reveal {
   from {
     clip-path: inset(0 100% 0 0);
+  }
+}
+
+::view-transition-old(.card):only-child {
+  animation: card-out 0.3s ease-in both;
+}
+::view-transition-new(.card):only-child {
+  animation: card-in 0.3s ease-out both;
+}
+
+@keyframes card-out {
+  to {
+    opacity: 0;
+    transform: translateX(-120%) rotate(-8deg);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(120%) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

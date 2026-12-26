@@ -16,10 +16,20 @@
             <img class="logo"
                  src="{% static 'smashOrPass/img/logo.png' %}"
                  alt="Smash or Pass">
-            <div id="game" hx-target="this" hx-select="#game" hx-swap="outerHTML">
+            <div id="game"
+                 hx-target="this"
+                 hx-select="#game"
+                 hx-sync="this:drop"
+                 hx-replace-url="true"
+                 hx-swap="outerHTML transition:true">
                 {% if suggestion %}
-                    <div class="card">
-                        <img src="{{ suggestion.image.url }}" alt="{{ suggestion }}">
+                    <div class="card"
+                         style="view-transition-name: card-{{ suggestion.pk }};
+                                view-transition-class: card">
+                        <img id="card-image-{{ suggestion.pk }}"
+                             src="{{ suggestion.image.url }}"
+                             alt="{{ suggestion }}"
+                             hx-preserve="true">
                     </div>
                     {% if suggestion.name %}<p class="name">{{ suggestion.name }}</p>{% endif %}
                     {% if show_result %}
@@ -48,8 +58,7 @@
                         </div>
                         <form method="post"
                               action="{% url 'smash_or_pass_next' %}"
-                              hx-post="{% url 'smash_or_pass_next' %}"
-                              hx-push-url="true">
+                              hx-post="{% url 'smash_or_pass_next' %}">
                             {% csrf_token %}
                             <button type="submit" class="next">Suivant →</button>
                         </form>
@@ -57,8 +66,7 @@
                         <form class="choices"
                               method="post"
                               action="{% url 'smash_or_pass_vote' suggestion.pk %}"
-                              hx-post="{% url 'smash_or_pass_vote' suggestion.pk %}"
-                              hx-push-url="true">
+                              hx-post="{% url 'smash_or_pass_vote' suggestion.pk %}">
                             {% csrf_token %}
                             <button type="submit" name="choice" value="smash" class="smash">Smash</button>
                             <button type="submit" name="choice" value="pass" class="pass">Pass</button>
