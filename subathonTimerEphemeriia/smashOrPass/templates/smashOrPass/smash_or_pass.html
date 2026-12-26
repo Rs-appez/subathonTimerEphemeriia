@@ -68,8 +68,15 @@
                               action="{% url 'smash_or_pass_vote' suggestion.pk %}"
                               hx-post="{% url 'smash_or_pass_vote' suggestion.pk %}">
                             {% csrf_token %}
-                            <button type="submit" name="choice" value="smash" class="smash">Smash</button>
-                            <button type="submit" name="choice" value="pass" class="pass">Pass</button>
+                            <button type="submit" name="choice" value="smash" class="smash">
+                                Smash
+                                <img src="{% static 'general/images/emotes/uwu.png' %}" alt="uwu">
+                            </button>
+                            <button type="submit" name="choice" value="pass" class="pass">
+                                Pass
+                                <img src="{% static 'general/images/emotes/emoteculotte.png' %}"
+                                     alt="emoteculotte">
+                            </button>
                         </form>
                     {% endif %}
                 {% else %}

@@ -97,6 +97,10 @@ main {
   gap: 12px;
 }
 .choices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   flex: 1;
   padding: 12px;
   border: 0;
@@ -121,6 +125,11 @@ button.pass,
 button.smash,
 .progress .smash {
   background: #6f42c1;
+}
+.choices button img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
 /* Results */
